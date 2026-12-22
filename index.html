@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d2a">
+  <title>مِرصد إحكام | دليل الإعلانات العقارية</title>
+  <style>
+    :root {
+      --ink: #172d2b;
+      --muted: #667774;
+      --green: #174d42;
+      --green-2: #286d5d;
+      --mint: #e6f0eb;
+      --sand: #f5f1e9;
+      --line: #e0e7e3;
+      --paper: #fff;
+      --bg: #f7f8f5;
+      --amber: #b87825;
+      --shadow: 0 18px 55px rgba(23, 45, 43, .075);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    button, input, select { font: inherit; }
+    a { color: inherit; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { height: 72px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.3px; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px; color: white; background: var(--green); box-shadow: 0 6px 14px #174d4230; }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .brand small { display: block; margin-top: -4px; color: var(--muted); font-weight: 500; font-size: 11px; letter-spacing: 0; }
+    .top-link { color: var(--green); text-decoration: none; font-size: 13px; font-weight: 700; }
+    .top-link:hover { text-decoration: underline; }
+    .hero { position: relative; overflow: hidden; padding: 48px 54px 52px; border-radius: 28px; color: white; background: var(--ink); box-shadow: var(--shadow); }
+    .hero:before, .hero:after { position: absolute; content: ""; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; pointer-events: none; }
+    .hero:before { width: 380px; height: 380px; top: -205px; left: -38px; }
+    .hero:after { width: 270px; height: 270px; top: -150px; left: 17px; }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 17px; color: #c6dbc9; font-size: 12px; font-weight: 700; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 100%; background: #8ed1a3; box-shadow: 0 0 0 5px #8ed1a322; }
+    h1 { margin: 0; font-size: clamp(29px, 4.2vw, 48px); line-height: 1.24; letter-spacing: -.7px; }
+    .hero p { max-width: 570px; margin: 16px 0 0; color: #d2ddda; font-size: 15px; }
+    .hero-stats { display: flex; gap: 28px; margin-top: 30px; }
+    .hero-stat { min-width: 115px; border-right: 1px solid #ffffff30; padding-right: 20px; }
+    .hero-stat:first-child { border-right: 0; padding-right: 0; }
+    .hero-stat strong { display: block; font-size: 23px; line-height: 1.3; }
+    .hero-stat span { color: #afc2bb; font-size: 11px; }
+    .note { display: flex; align-items: flex-start; gap: 12px; margin: 18px 0 24px; padding: 14px 17px; border: 1px solid #eadfca; border-radius: 14px; color: #66563d; background: #fbf7ee; font-size: 12px; }
+    .note svg { flex: 0 0 auto; margin-top: 1px; width: 17px; height: 17px; color: var(--amber); }
+    .note strong { color: #51442f; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 31px 0 16px; }
+    .section-heading h2 { margin: 0; font-size: 21px; letter-spacing: -.3px; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .result-meta { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .panel { padding: 20px; border: 1px solid var(--line); border-radius: 19px; background: var(--paper); box-shadow: 0 4px 18px #17352b08; }
+    .filters { display: grid; grid-template-columns: 1.45fr 1fr 1fr 1fr auto; gap: 12px; align-items: end; }
+    .field label { display: block; margin: 0 0 7px; color: #51615d; font-size: 11px; font-weight: 700; }
+    .control { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #dce4df; border-radius: 10px; outline: 0; color: var(--ink); background: #fff; font-size: 13px; transition: .18s ease; }
+    .control:focus { border-color: #52917f; box-shadow: 0 0 0 3px #52917f20; }
+    input::placeholder { color: #96a29f; }
+    select { cursor: pointer; }
+    .search-field { position: relative; }
+    .search-field svg { position: absolute; right: 12px; bottom: 13px; width: 17px; height: 17px; color: #71817c; pointer-events: none; }
+    .search-field input { padding-right: 38px; }
+    .btn { height: 44px; display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 0 17px; border: 0; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13px; transition: transform .16s ease, background .16s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { color: #fff; background: var(--green); }
+    .btn-primary:hover { background: #1d5e50; }
+    .btn-soft { color: var(--green); background: var(--mint); }
+    .btn svg { width: 16px; height: 16px; }
+    .filters-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 13px; }
+    .hint { color: #82908b; font-size: 11px; }
+    .reset { padding: 5px 0; border: 0; color: #657772; background: transparent; cursor: pointer; font-size: 11px; }
+    .reset:hover { color: var(--green); text-decoration: underline; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 23px 0 12px; }
+    .sort-label { color: #71807b; font-size: 11px; }
+    .sort-group { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    .sort-btn { padding: 7px 12px; border: 0; border-radius: 7px; color: #6b7a75; background: transparent; cursor: pointer; font-size: 11px; }
+    .sort-btn.active { color: var(--green); background: var(--mint); font-weight: 700; }
+    .status { color: var(--muted); font-size: 11px; }
+    .status i { display: inline-block; width: 6px; height: 6px; margin-left: 5px; border-radius: 100%; background: #71b28a; vertical-align: middle; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { min-height: 218px; display: flex; flex-direction: column; padding: 17px; border: 1px solid var(--line); border-radius: 16px; background: #fff; transition: .2s ease; }
+    .card:hover { border-color: #bdd4c8; transform: translateY(-2px); box-shadow: 0 12px 26px #17352b10; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .type-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 8px; color: #346a57; background: #eaf3ed; font-size: 10px; font-weight: 700; }
+    .type-badge:before { width: 5px; height: 5px; border-radius: 100%; background: #63a47e; content: ""; }
+    .request-id { color: #80908a; font-size: 10px; }
+    .request-id b { color: #344f48; font-size: 12px; letter-spacing: .2px; }
+    .location { display: flex; align-items: center; gap: 7px; margin: 15px 0 4px; font-size: 16px; font-weight: 800; }
+    .location svg { width: 16px; height: 16px; color: var(--green-2); }
+    .sub-location { color: #84928d; font-size: 11px; }
+    .card-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; padding: 12px 0; border-top: 1px solid #eef1ef; border-bottom: 1px solid #eef1ef; }
+    .card-stat span { display: block; color: #91a09a; font-size: 10px; }
+    .card-stat strong { color: #324a43; font-size: 12px; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; }
+    .date { color: #74837d; font-size: 10px; }
+    .official-link { color: var(--green); text-decoration: none; font-size: 10px; font-weight: 800; }
+    .official-link:hover { text-decoration: underline; }
+    .empty, .loading, .error { padding: 48px 20px; border: 1px dashed #d8e1dc; border-radius: 16px; color: var(--muted); text-align: center; background: #fff; }
+    .empty .symbol, .loading .symbol, .error .symbol { display: grid; width: 44px; height: 44px; place-items: center; margin: 0 auto 10px; border-radius: 14px; color: var(--green); background: var(--mint); font-size: 19px; }
+    .empty strong, .error strong { display: block; margin-bottom: 3px; color: var(--ink); font-size: 14px; }
+    .empty p, .error p { margin: 0; font-size: 12px; }
+    .load-row { display: flex; justify-content: center; margin: 21px 0 44px; }
+    .load-row .btn { min-width: 150px; }
+    .footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0 28px; border-top: 1px solid var(--line); color: #84918c; font-size: 10px; }
+    .footer a { color: var(--green); font-weight: 700; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    @media (max-width: 920px) {
+      .filters { grid-template-columns: repeat(2, 1fr); }
+      .filters .search-field { grid-column: 1 / -1; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 24px, 520px); }
+      .topbar { height: 61px; }
+      .top-link { font-size: 11px; }
+      .hero { padding: 31px 23px 32px; border-radius: 21px; }
+      .hero p { font-size: 13px; }
+      .hero-stats { gap: 16px; }
+      .hero-stat { min-width: 0; padding-right: 13px; }
+      .hero-stat strong { font-size: 19px; }
+      .hero-stat span { font-size: 9px; }
+      .section-heading { align-items: start; flex-direction: column; margin-top: 25px; }
+      .panel { padding: 14px; }
+      .filters { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .filters .search-field { grid-column: 1 / -1; }
+      .filters .field label { font-size: 10px; }
+      .control { height: 42px; font-size: 12px; }
+      .filters > .btn { grid-column: 1 / -1; }
+      .filters-bottom { align-items: flex-start; flex-direction: column; }
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      .grid { grid-template-columns: 1fr; gap: 10px; }
+      .card { min-height: 204px; }
+      .footer { align-items: flex-start; flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="مِرصد إحكام، الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9.5L12 4l8 5.5V19M8 19v-5h8v5M2.8 19.5h18.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.5v2.7m-1.35-1.35h2.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      <span>مِرصد إحكام<small>دليل الإعلانات العقارية العامة</small></span>
+    </a>
+    <a class="top-link" href="https://ehkaam.sa/published-ads" target="_blank" rel="noopener noreferrer">منصة إحكام الرسمية ↗</a>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> مصدر البيانات: الإعلانات العامة في إحكام</div>
+        <h1 id="title">كل إعلان عقاري،<br>أقرب إلى أن تجده.</h1>
+        <p>استعرض الإعلانات المنشورة، وابحث برقم الطلب، ثم صفِّ النتائج حسب المنطقة ونوع العقار والمساحة.</p>
+        <div class="hero-stats" aria-live="polite">
+          <div class="hero-stat"><strong id="totalCount">—</strong><span>إعلان في المصدر</span></div>
+          <div class="hero-stat"><strong>مباشر</strong><span>تحديث من إحكام</span></div>
+          <div class="hero-stat"><strong>١٣</strong><span>منطقة إدارية</span></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="note" role="note">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 10.5v5m0-8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <div><strong>تنبيه:</strong> ما يظهر هنا إعلانات لطلبات تملّك منشورة، وليس صكوكاً صادرة أو دليلاً نهائياً على الملكية. تحقّق من الإعلان ومهلته في منصة إحكام الرسمية قبل اتخاذ أي إجراء.</div>
+    </aside>
+
+    <section aria-labelledby="browse-title">
+      <div class="section-heading">
+        <div><h2 id="browse-title">ابحث في الإعلانات</h2><p>ابدأ برقم الطلب، أو استخدم المرشحات لتضييق النتائج.</p></div>
+        <div class="result-meta" id="resultMeta">جارٍ الاتصال بالمصدر الرسمي…</div>
+      </div>
+      <form class="panel" id="filterForm">
+        <div class="filters">
+          <div class="field search-field">
+            <label for="requestSearch">رقم الطلب</label>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input class="control" id="requestSearch" name="requestSearch" inputmode="numeric" autocomplete="off" placeholder="اكتب رقم الطلب" aria-describedby="searchHint">
+          </div>
+          <div class="field">
+            <label for="regionFilter">المنطقة</label>
+            <select class="control" id="regionFilter"><option value="">كل المناطق</option></select>
+          </div>
+          <div class="field">
+            <label for="typeFilter">نوع العقار</label>
+            <select class="control" id="typeFilter">
+              <option value="">كل الأنواع</option>
+              <option value="1">سكني</option>
+              <option value="2">زراعي</option>
+              <option value="3">داخل حدود الحرمين</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="areaFilter">المساحة</label>
+            <select class="control" id="areaFilter">
+              <option value="">كل المساحات</option>
+              <option value="1">حتى ٥٠٠ م²</option>
+              <option value="2">٥٠١–١٬٠٠٠ م²</option>
+              <option value="3">١٬٠٠١–٢٬٠٠٠ م²</option>
+              <option value="4">٢٬٠٠١–٥٬٠٠٠ م²</option>
+              <option value="5">أكثر من ٥٬٠٠٠ م²</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            عرض النتائج
+          </button>
+        </div>
+        <div class="filters-bottom">
+          <span class="hint" id="searchHint">البحث برقم الطلب فقط. لا تُعرض أسماء أصحاب الطلبات.</span>
+          <button class="reset" type="button" id="resetBtn">مسح المرشحات</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-label="نتائج الإعلانات">
+      <div class="toolbar">
+        <div class="status" id="sourceStatus"><i></i> البيانات من واجهة إحكام العامة</div>
+        <div>
+          <span class="sort-label">ترتيب النتائج&nbsp;</span>
+          <span class="sort-group" role="group" aria-label="ترتيب النتائج">
+            <button class="sort-btn active" type="button" data-sort="date">الأحدث</button>
+            <button class="sort-btn" type="button" data-sort="area">الأكبر مساحة</button>
+          </span>
+        </div>
+      </div>
+      <div id="results" class="grid" aria-live="polite"></div>
+      <div class="load-row"><button class="btn btn-soft" id="loadMore" type="button" hidden>تحميل مزيد من النتائج</button></div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>مِرصد إحكام أداة مستقلة لسهولة التصفّح، ولا تمثل منصة إحكام أو الهيئة العامة لعقارات الدولة.</span>
+    <a href="https://ehkaam.sa/published-ads" target="_blank" rel="noopener noreferrer">التحقق في المصدر الرسمي ↗</a>
+  </footer>
+
+  <script>
+    const regionNames = [
+      [1, 'الحدود الشمالية'], [2, 'الجوف'], [3, 'تبوك'], [4, 'حائل'],
+      [5, 'القصيم'], [6, 'الرياض'], [7, 'المدينة المنورة'], [8, 'عسير'],
+      [9, 'الباحة'], [10, 'جازان'], [11, 'مكة المكرمة'], [12, 'نجران'],
+      [13, 'المنطقة الشرقية']
+    ];
+    const regionSelect = document.querySelector('#regionFilter');
+    for (const [id, name] of regionNames) {
+      const option = document.createElement('option');
+      option.value = id;
+      option.textContent = name;
+      regionSelect.append(option);
+    }
+
+    const form = document.querySelector('#filterForm');
+    const resultsEl = document.querySelector('#results');
+    const loadMoreBtn = document.querySelector('#loadMore');
+    const totalCountEl = document.querySelector('#totalCount');
+    const resultMetaEl = document.querySelector('#resultMeta');
+    const searchEl = document.querySelector('#requestSearch');
+    const pageSize = 240;
+    let skip = 0;
+    let total = 0;
+    let items = [];
+    let sortMode = 'date';
+    let loading = false;
+    let displayLimit = 12;
+
+    const formatNumber = value => new Intl.NumberFormat('ar-SA', { maximumFractionDigits: 2 }).format(value);
+    const dateLabel = value => {
+      if (!value) return '—';
+      const [year, month, day] = value.split('T')[0].split('-');
+      return `${year}/${month}/${day} هـ`;
+    };
+    const normalizeDigits = value => value.replace(/[٠-٩۰-۹]/g, digit => {
+      const code = digit.charCodeAt(0);
+      return String(code >= 0x06f0 ? code - 0x06f0 : code - 0x0660);
+    });
+    const typeLabel = type => ({ 1: 'سكني', 2: 'زراعي', 3: 'داخل حدود الحرمين' }[type] || 'عقار');
+
+    function buildQuery(nextSkip) {
+      const params = new URLSearchParams({ skipCount: String(nextSkip), maxResultCount: String(pageSize) });
+      const requestNumber = searchEl.value.trim();
+      if (requestNumber) params.set('filter', requestNumber);
+      if (regionSelect.value) params.set('regionFilter', regionSelect.value);
+      const type = document.querySelector('#typeFilter').value;
+      const area = document.querySelector('#areaFilter').value;
+      if (type) params.set('realEstateTypeFilter', type);
+      if (area) params.set('adsAreaFilter', area);
+      return params;
+    }
+
+    function showLoading(message = 'جارٍ جلب الإعلانات المنشورة…') {
+      resultsEl.className = '';
+      resultsEl.innerHTML = `<div class="loading" style="grid-column:1/-1"><span class="symbol">◌</span>${message}</div>`;
+      loadMoreBtn.hidden = true;
+    }
+
+    function showError(message) {
+      resultsEl.className = '';
+      resultsEl.innerHTML = `<div class="error" style="grid-column:1/-1"><span class="symbol">!</span><strong>تعذّر تحميل الإعلانات</strong><p>${message}</p><button class="btn btn-soft" style="margin-top:14px" type="button" onclick="refreshResults()">حاول مرة أخرى</button></div>`;
+      resultMetaEl.textContent = 'تعذّر الاتصال';
+      loadMoreBtn.hidden = true;
+    }
+
+    function compareDate(a, b) {
+      return String(b.publishingDate || '').localeCompare(String(a.publishingDate || ''));
+    }
+
+    function render() {
+      resultsEl.className = 'grid';
+      let shown = [...items];
+      if (sortMode === 'area') shown.sort((a, b) => Number(b.area) - Number(a.area));
+      else shown.sort(compareDate);
+      const visible = shown.slice(0, displayLimit);
+      if (!visible.length) {
+        resultsEl.className = '';
+        resultsEl.innerHTML = '<div class="empty" style="grid-column:1/-1"><span class="symbol">⌕</span><strong>ما لقينا نتائج مطابقة</strong><p>راجع رقم الطلب أو جرّب تعديل المرشحات.</p></div>';
+      } else {
+        resultsEl.innerHTML = visible.map(item => {
+          const id = String(item.requestId);
+          const city = escapeHTML(item.cityName || 'غير محدد');
+          const region = escapeHTML(item.regionName || '');
+          const area = formatNumber(Number(item.area || 0));
+          const days = Number(item.remainingDays);
+          const deadline = days < 0 ? 'انتهت المهلة' : `${formatNumber(days)} يوم متبقٍ`;
+          return `<article class="card">
+            <div class="card-top"><span class="type-badge">${typeLabel(item.realEstateType)}</span><span class="request-id">رقم الطلب <b>${escapeHTML(id)}</b></span></div>
+            <div class="location"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10.2c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg>${city}</div>
+            <div class="sub-location">${region}</div>
+            <div class="card-stats">
+              <div class="card-stat"><span>المساحة</span><strong>${area} م²</strong></div>
+              <div class="card-stat"><span>حالة الإعلان</span><strong>${deadline}</strong></div>
+            </div>
+            <div class="card-bottom"><span class="date">نُشر ${dateLabel(item.publishingDate)}</span><a class="official-link" href="https://ehkaam.sa/published-ads" target="_blank" rel="noopener noreferrer" title="تحقق من الطلب ${escapeHTML(id)} في منصة إحكام">تحقق في إحكام ↗</a></div>
+          </article>`;
+        }).join('');
+      }
+      const visibleCount = Math.min(visible.length, items.length);
+      resultMetaEl.textContent = total ? `${formatNumber(total)} نتيجة · يعرض ${formatNumber(visibleCount)} الآن` : 'لا توجد نتائج';
+      totalCountEl.textContent = formatNumber(total);
+      loadMoreBtn.hidden = !(displayLimit < items.length || skip < total);
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    }
+
+    async function fetchPage(reset = true) {
+      if (loading) return;
+      if (reset) { skip = 0; items = []; displayLimit = 12; }
+      loading = true;
+      showLoading();
+      try {
+        const params = buildQuery(skip);
+        const response = await fetch(`/api/ads?${params.toString()}`, { headers: { Accept: 'application/json' } });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'الخدمة غير متاحة حالياً.');
+        total = Number(data.totalCount || 0);
+        items = reset ? data.items : items.concat(data.items);
+        skip += pageSize;
+        render();
+      } catch (error) {
+        showError(error.message || 'تحقق من تشغيل الموقع واتصال الإنترنت.');
+      } finally {
+        loading = false;
+      }
+    }
+
+    window.refreshResults = () => fetchPage(true);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const requestNumber = normalizeDigits(searchEl.value.trim());
+      searchEl.value = requestNumber;
+      if (requestNumber && !/^\d+$/.test(requestNumber)) {
+        searchEl.setCustomValidity('اكتب أرقام رقم الطلب فقط.');
+        searchEl.reportValidity();
+        return;
+      }
+      searchEl.setCustomValidity('');
+      fetchPage(true);
+    });
+    searchEl.addEventListener('input', () => searchEl.setCustomValidity(''));
+    document.querySelector('#resetBtn').addEventListener('click', () => {
+      form.reset();
+      fetchPage(true);
+    });
+    loadMoreBtn.addEventListener('click', () => {
+      if (displayLimit < items.length) {
+        displayLimit = Math.min(displayLimit + 12, items.length);
+        render();
+      } else {
+        displayLimit += 12;
+        fetchPage(false);
+      }
+    });
+    document.querySelectorAll('.sort-btn').forEach(button => button.addEventListener('click', () => {
+      sortMode = button.dataset.sort;
+      document.querySelectorAll('.sort-btn').forEach(other => other.classList.toggle('active', other === button));
+      render();
+    }));
+
+    fetchPage(true);
+  </script>
+</body>
+</html>
